@@ -267,7 +267,7 @@ body {
             mainBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang Mencari...';
 
             try {
-                const response = await fetch('http://localhost:3000/download', {
+                const response = await fetch ('/download', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url: inputUrl })

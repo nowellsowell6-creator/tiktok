@@ -27,11 +27,15 @@ app.post('/download', async (req, res) => {
         method: 'GET',
         url: 'https://tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com/vid/index',
         params: { url: url },
+       // ... kode atas ...
         headers: {
-            // PASTIKAN API KEY DARI SCREENSHOT KAMU ADA DI SINI
-            'X-RapidAPI-Key': 'b3864d2365mshc8344755aeda9c4p1c197bjsn37c6ea817743', 
+            // UBAH JADI INI:
+            // Kita suruh server baca dari brankas Vercel (Environment Variable)
+            // Kalau di laptop (local), dia pakai kunci cadangan di sebelah kanan '||'
+            'X-RapidAPI-Key': process.env.RAPIDAPI_KEY || 'b3864d2365mshc8344755aeda9c4p1c197bjsn37c6ea817743', 
             'X-RapidAPI-Host': 'tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com'
         }
+// ... kode bawah ...
     };
 
     try {
